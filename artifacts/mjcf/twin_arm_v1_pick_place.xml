@@ -1,0 +1,169 @@
+<mujoco model="twin_arm_v1_pick_place">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false"/>
+  <option timestep="0.004000" gravity="0 0 -9.81" integrator="implicitfast" iterations="60" tolerance="1e-8"/>
+  <visual>
+    <global offwidth="1280" offheight="800"/>
+    <headlight ambient="0.30 0.33 0.38" diffuse="0.45 0.45 0.44" specular="0.18 0.18 0.18"/>
+    <rgba haze="0.88 0.91 0.95 1"/>
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.86 0.90 0.96" rgb2="0.18 0.24 0.34" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.78 0.81 0.86" rgb2="0.69 0.73 0.79" width="512" height="512"/>
+    <material name="table_mat" texture="grid" texrepeat="6 6" reflectance="0.04"/>
+  </asset>
+  <worldbody>
+    <light name="key" pos="0.7 -0.8 1.6" dir="-0.4 0.45 -1.0" diffuse="0.58 0.57 0.54" specular="0.20 0.20 0.20"/>
+    <light name="fill" pos="-0.8 0.8 1.2" dir="0.4 -0.4 -0.8" diffuse="0.25 0.28 0.34" specular="0.04 0.04 0.04"/>
+    <geom name="table" type="box" pos="-0.08 0.0 -0.025" size="0.62 0.66 0.025" material="table_mat"
+          condim="4" friction="1.1 0.02 0.005" contype="1" conaffinity="1"/>
+    <geom name="floor" type="plane" pos="0 0 -0.70" size="3 3 0.1" rgba="0.55 0.59 0.65 1" contype="1" conaffinity="1"/>
+    <body name="left_base" pos="-0.340000 0.240000 0.000000" quat="1.000000 0.000000 0.000000 0.000000">
+      <inertial pos="0 0 0.050000" mass="2.500000" diaginertia="0.004973 0.004973 0.005780"/>
+      <geom name="left_pedestal" type="cylinder" pos="0 0 0.050000" size="0.068 0.050000" rgba="0.18 0.21 0.26 1" contype="1" conaffinity="1"/>
+      <body name="left_link_1" pos="0.000000 0.000000 0.100000">
+        <inertial pos="0 0 0.030000" mass="1.400000" diaginertia="0.001037 0.001037 0.001235"/>
+        <joint name="left_shoulder_yaw" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.141590 3.141590" damping="1.200000" armature="0.080000" frictionloss="0.150000" limited="true"/>
+        <geom name="left_joint_vis_1" type="sphere" pos="0 0 0" size="0.043680" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+        <geom name="left_link_geom_1" type="cylinder" pos="0 0 0.033000" size="0.042000 0.027000" rgba="0.20 0.45 0.72 1" contype="1" conaffinity="1"/>
+        <body name="left_link_2" pos="0.000000 0.000000 0.060000">
+          <inertial pos="0 0 0.140000" mass="1.900000" diaginertia="0.013099 0.013099 0.001372"/>
+          <joint name="left_shoulder_pitch" type="hinge" axis="0.000000 1.000000 0.000000" range="-1.850000 1.850000" damping="1.600000" armature="0.120000" frictionloss="0.200000" limited="true"/>
+          <geom name="left_joint_vis_2" type="sphere" pos="0 0 0" size="0.039520" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+          <geom name="left_link_geom_2" type="capsule" fromto="0 0 0 0 0 0.280000" size="0.038000" rgba="0.86 0.88 0.91 1" contype="1" conaffinity="1"/>
+          <body name="left_link_3" pos="0.000000 0.000000 0.280000">
+            <inertial pos="0 0 0.040000" mass="1.050000" diaginertia="0.000846 0.000846 0.000572"/>
+            <joint name="left_elbow_pitch" type="hinge" axis="0.000000 1.000000 0.000000" range="-2.400000 2.400000" damping="1.000000" armature="0.070000" frictionloss="0.120000" limited="true"/>
+            <geom name="left_joint_vis_3" type="sphere" pos="0 0 0" size="0.034320" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+            <geom name="left_link_geom_3" type="capsule" fromto="0 0 0 0 0 0.080000" size="0.033000" rgba="0.20 0.45 0.72 1" contype="1" conaffinity="1"/>
+            <body name="left_link_4" pos="0.000000 0.000000 0.080000">
+              <inertial pos="0 0 0.080000" mass="0.850000" diaginertia="0.001980 0.001980 0.000333"/>
+              <joint name="left_forearm_roll" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.141590 3.141590" damping="0.600000" armature="0.040000" frictionloss="0.080000" limited="true"/>
+              <geom name="left_joint_vis_4" type="sphere" pos="0 0 0" size="0.029120" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+              <geom name="left_link_geom_4" type="capsule" fromto="0 0 0 0 0 0.160000" size="0.028000" rgba="0.86 0.88 0.91 1" contype="1" conaffinity="1"/>
+              <body name="left_link_5" pos="0.000000 0.000000 0.160000">
+                <inertial pos="0 0 0.030000" mass="0.500000" diaginertia="0.000228 0.000228 0.000156"/>
+                <joint name="left_wrist_pitch" type="hinge" axis="0.000000 1.000000 0.000000" range="-2.200000 2.200000" damping="0.450000" armature="0.030000" frictionloss="0.060000" limited="true"/>
+                <geom name="left_joint_vis_5" type="sphere" pos="0 0 0" size="0.026000" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+                <geom name="left_link_geom_5" type="capsule" fromto="0 0 0 0 0 0.060000" size="0.025000" rgba="0.20 0.45 0.72 1" contype="1" conaffinity="1"/>
+                <body name="left_link_6" pos="0.000000 0.000000 0.060000">
+                  <inertial pos="0 0 0.025000" mass="0.350000" diaginertia="0.000115 0.000115 0.000085"/>
+                  <joint name="left_wrist_roll" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.141590 3.141590" damping="0.250000" armature="0.020000" frictionloss="0.040000" limited="true"/>
+                  <geom name="left_joint_vis_6" type="sphere" pos="0 0 0" size="0.022880" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+                  <geom name="left_link_geom_6" type="capsule" fromto="0 0 0 0 0 0.050000" size="0.022000" rgba="0.86 0.88 0.91 1" contype="1" conaffinity="1"/>
+                  <body name="left_gripper_palm" pos="0.000000 0.000000 0.050000">
+                    <inertial pos="0 0 0.015" mass="0.280000" diaginertia="0.000234 0.000071 0.000258"/>
+                    <geom name="left_palm_geom" type="box" pos="0 0 0.012" size="0.022 0.048 0.014" rgba="0.18 0.21 0.26 1" contype="1" conaffinity="1"/>
+                    <site name="left_tcp" pos="0 0 0.055000" size="0.009" rgba="0.10 0.88 0.35 0.9"/>
+                    <body name="left_jaw_body_l" pos="0 0.010000 0.052">
+                      <inertial pos="0 0 0" mass="0.090000" diaginertia="0.000032 0.000039 0.000010"/>
+                      <joint name="left_jaw_l" type="slide" axis="0 1.0 0" range="0.0 0.044000" damping="6.0" armature="0.02" limited="true"/>
+                      <geom name="left_jaw_geom_l" type="box" pos="0 0 0" size="0.018 0.007 0.032" rgba="0.24 0.27 0.31 1" condim="4" friction="1.8000 0.0300 0.0050" solimp="0.95 0.99 0.001" solref="0.012 1" contype="1" conaffinity="1"/>
+                    </body>
+                    <body name="left_jaw_body_r" pos="0 -0.010000 0.052">
+                      <inertial pos="0 0 0" mass="0.090000" diaginertia="0.000032 0.000039 0.000010"/>
+                      <joint name="left_jaw_r" type="slide" axis="0 -1.0 0" range="0.0 0.044000" damping="6.0" armature="0.02" limited="true"/>
+                      <geom name="left_jaw_geom_r" type="box" pos="0 0 0" size="0.018 0.007 0.032" rgba="0.24 0.27 0.31 1" condim="4" friction="1.8000 0.0300 0.0050" solimp="0.95 0.99 0.001" solref="0.012 1" contype="1" conaffinity="1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="right_base" pos="-0.340000 -0.240000 0.000000" quat="1.000000 0.000000 0.000000 0.000000">
+      <inertial pos="0 0 0.050000" mass="2.500000" diaginertia="0.004973 0.004973 0.005780"/>
+      <geom name="right_pedestal" type="cylinder" pos="0 0 0.050000" size="0.068 0.050000" rgba="0.18 0.21 0.26 1" contype="1" conaffinity="1"/>
+      <body name="right_link_1" pos="0.000000 0.000000 0.100000">
+        <inertial pos="0 0 0.030000" mass="1.400000" diaginertia="0.001037 0.001037 0.001235"/>
+        <joint name="right_shoulder_yaw" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.141590 3.141590" damping="1.200000" armature="0.080000" frictionloss="0.150000" limited="true"/>
+        <geom name="right_joint_vis_1" type="sphere" pos="0 0 0" size="0.043680" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+        <geom name="right_link_geom_1" type="cylinder" pos="0 0 0.033000" size="0.042000 0.027000" rgba="0.78 0.36 0.22 1" contype="1" conaffinity="1"/>
+        <body name="right_link_2" pos="0.000000 0.000000 0.060000">
+          <inertial pos="0 0 0.140000" mass="1.900000" diaginertia="0.013099 0.013099 0.001372"/>
+          <joint name="right_shoulder_pitch" type="hinge" axis="0.000000 1.000000 0.000000" range="-1.850000 1.850000" damping="1.600000" armature="0.120000" frictionloss="0.200000" limited="true"/>
+          <geom name="right_joint_vis_2" type="sphere" pos="0 0 0" size="0.039520" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+          <geom name="right_link_geom_2" type="capsule" fromto="0 0 0 0 0 0.280000" size="0.038000" rgba="0.86 0.88 0.91 1" contype="1" conaffinity="1"/>
+          <body name="right_link_3" pos="0.000000 0.000000 0.280000">
+            <inertial pos="0 0 0.040000" mass="1.050000" diaginertia="0.000846 0.000846 0.000572"/>
+            <joint name="right_elbow_pitch" type="hinge" axis="0.000000 1.000000 0.000000" range="-2.400000 2.400000" damping="1.000000" armature="0.070000" frictionloss="0.120000" limited="true"/>
+            <geom name="right_joint_vis_3" type="sphere" pos="0 0 0" size="0.034320" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+            <geom name="right_link_geom_3" type="capsule" fromto="0 0 0 0 0 0.080000" size="0.033000" rgba="0.78 0.36 0.22 1" contype="1" conaffinity="1"/>
+            <body name="right_link_4" pos="0.000000 0.000000 0.080000">
+              <inertial pos="0 0 0.080000" mass="0.850000" diaginertia="0.001980 0.001980 0.000333"/>
+              <joint name="right_forearm_roll" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.141590 3.141590" damping="0.600000" armature="0.040000" frictionloss="0.080000" limited="true"/>
+              <geom name="right_joint_vis_4" type="sphere" pos="0 0 0" size="0.029120" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+              <geom name="right_link_geom_4" type="capsule" fromto="0 0 0 0 0 0.160000" size="0.028000" rgba="0.86 0.88 0.91 1" contype="1" conaffinity="1"/>
+              <body name="right_link_5" pos="0.000000 0.000000 0.160000">
+                <inertial pos="0 0 0.030000" mass="0.500000" diaginertia="0.000228 0.000228 0.000156"/>
+                <joint name="right_wrist_pitch" type="hinge" axis="0.000000 1.000000 0.000000" range="-2.200000 2.200000" damping="0.450000" armature="0.030000" frictionloss="0.060000" limited="true"/>
+                <geom name="right_joint_vis_5" type="sphere" pos="0 0 0" size="0.026000" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+                <geom name="right_link_geom_5" type="capsule" fromto="0 0 0 0 0 0.060000" size="0.025000" rgba="0.78 0.36 0.22 1" contype="1" conaffinity="1"/>
+                <body name="right_link_6" pos="0.000000 0.000000 0.060000">
+                  <inertial pos="0 0 0.025000" mass="0.350000" diaginertia="0.000115 0.000115 0.000085"/>
+                  <joint name="right_wrist_roll" type="hinge" axis="0.000000 0.000000 1.000000" range="-3.141590 3.141590" damping="0.250000" armature="0.020000" frictionloss="0.040000" limited="true"/>
+                  <geom name="right_joint_vis_6" type="sphere" pos="0 0 0" size="0.022880" rgba="0.18 0.21 0.26 1" contype="0" conaffinity="0"/>
+                  <geom name="right_link_geom_6" type="capsule" fromto="0 0 0 0 0 0.050000" size="0.022000" rgba="0.86 0.88 0.91 1" contype="1" conaffinity="1"/>
+                  <body name="right_gripper_palm" pos="0.000000 0.000000 0.050000">
+                    <inertial pos="0 0 0.015" mass="0.280000" diaginertia="0.000234 0.000071 0.000258"/>
+                    <geom name="right_palm_geom" type="box" pos="0 0 0.012" size="0.022 0.048 0.014" rgba="0.18 0.21 0.26 1" contype="1" conaffinity="1"/>
+                    <site name="right_tcp" pos="0 0 0.055000" size="0.009" rgba="0.10 0.88 0.35 0.9"/>
+                    <body name="right_jaw_body_l" pos="0 0.010000 0.052">
+                      <inertial pos="0 0 0" mass="0.090000" diaginertia="0.000032 0.000039 0.000010"/>
+                      <joint name="right_jaw_l" type="slide" axis="0 1.0 0" range="0.0 0.044000" damping="6.0" armature="0.02" limited="true"/>
+                      <geom name="right_jaw_geom_l" type="box" pos="0 0 0" size="0.018 0.007 0.032" rgba="0.24 0.27 0.31 1" condim="4" friction="1.8000 0.0300 0.0050" solimp="0.95 0.99 0.001" solref="0.012 1" contype="1" conaffinity="1"/>
+                    </body>
+                    <body name="right_jaw_body_r" pos="0 -0.010000 0.052">
+                      <inertial pos="0 0 0" mass="0.090000" diaginertia="0.000032 0.000039 0.000010"/>
+                      <joint name="right_jaw_r" type="slide" axis="0 -1.0 0" range="0.0 0.044000" damping="6.0" armature="0.02" limited="true"/>
+                      <geom name="right_jaw_geom_r" type="box" pos="0 0 0" size="0.018 0.007 0.032" rgba="0.24 0.27 0.31 1" condim="4" friction="1.8000 0.0300 0.0050" solimp="0.95 0.99 0.001" solref="0.012 1" contype="1" conaffinity="1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <site name="place_target" pos="0.07 0.00 0.004" size="0.055 0.055 0.003" type="box" rgba="0.16 0.78 0.42 0.35"/>
+    <body name="cube_obj" pos="0.06 0.18 0.025">
+      <freejoint name="cube_free"/>
+      <inertial pos="0 0 0" mass="0.140000" diaginertia="0.000054 0.000054 0.000049"/>
+      <geom name="cube_geom" type="box" size="0.023 0.023 0.025"
+            rgba="0.93 0.62 0.12 1" condim="4" friction="1.4000 0.0300 0.0050"
+            solimp="0.95 0.99 0.001" solref="0.012 1"/>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="left_base" body2="left_link_1"/>
+    <exclude body1="left_base" body2="left_link_2"/>
+    <exclude body1="left_link_5" body2="left_gripper_palm"/>
+    <exclude body1="left_link_6" body2="left_jaw_body_l"/>
+    <exclude body1="left_link_6" body2="left_jaw_body_r"/>
+    <exclude body1="right_base" body2="right_link_1"/>
+    <exclude body1="right_base" body2="right_link_2"/>
+    <exclude body1="right_link_5" body2="right_gripper_palm"/>
+    <exclude body1="right_link_6" body2="right_jaw_body_l"/>
+    <exclude body1="right_link_6" body2="right_jaw_body_r"/>
+  </contact>
+  <actuator>
+    <motor name="left_act_shoulder_yaw" joint="left_shoulder_yaw" gear="1.000000" ctrllimited="true" ctrlrange="-65.000000 65.000000"/>
+    <motor name="left_act_shoulder_pitch" joint="left_shoulder_pitch" gear="1.000000" ctrllimited="true" ctrlrange="-85.000000 85.000000"/>
+    <motor name="left_act_elbow_pitch" joint="left_elbow_pitch" gear="1.000000" ctrllimited="true" ctrlrange="-55.000000 55.000000"/>
+    <motor name="left_act_forearm_roll" joint="left_forearm_roll" gear="1.000000" ctrllimited="true" ctrlrange="-35.000000 35.000000"/>
+    <motor name="left_act_wrist_pitch" joint="left_wrist_pitch" gear="1.000000" ctrllimited="true" ctrlrange="-28.000000 28.000000"/>
+    <motor name="left_act_wrist_roll" joint="left_wrist_roll" gear="1.000000" ctrllimited="true" ctrlrange="-18.000000 18.000000"/>
+    <position name="left_act_jaw_l" joint="left_jaw_l" kp="900.00" kv="35.00" ctrllimited="true" ctrlrange="0.0 0.044000" forcelimited="true" forcerange="-45.00 45.00"/>
+    <position name="left_act_jaw_r" joint="left_jaw_r" kp="900.00" kv="35.00" ctrllimited="true" ctrlrange="0.0 0.044000" forcelimited="true" forcerange="-45.00 45.00"/>
+    <motor name="right_act_shoulder_yaw" joint="right_shoulder_yaw" gear="1.000000" ctrllimited="true" ctrlrange="-65.000000 65.000000"/>
+    <motor name="right_act_shoulder_pitch" joint="right_shoulder_pitch" gear="1.000000" ctrllimited="true" ctrlrange="-85.000000 85.000000"/>
+    <motor name="right_act_elbow_pitch" joint="right_elbow_pitch" gear="1.000000" ctrllimited="true" ctrlrange="-55.000000 55.000000"/>
+    <motor name="right_act_forearm_roll" joint="right_forearm_roll" gear="1.000000" ctrllimited="true" ctrlrange="-35.000000 35.000000"/>
+    <motor name="right_act_wrist_pitch" joint="right_wrist_pitch" gear="1.000000" ctrllimited="true" ctrlrange="-28.000000 28.000000"/>
+    <motor name="right_act_wrist_roll" joint="right_wrist_roll" gear="1.000000" ctrllimited="true" ctrlrange="-18.000000 18.000000"/>
+    <position name="right_act_jaw_l" joint="right_jaw_l" kp="900.00" kv="35.00" ctrllimited="true" ctrlrange="0.0 0.044000" forcelimited="true" forcerange="-45.00 45.00"/>
+    <position name="right_act_jaw_r" joint="right_jaw_r" kp="900.00" kv="35.00" ctrllimited="true" ctrlrange="0.0 0.044000" forcelimited="true" forcerange="-45.00 45.00"/>
+  </actuator>
+</mujoco>

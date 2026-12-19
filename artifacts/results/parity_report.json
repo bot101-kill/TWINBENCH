@@ -1,0 +1,51 @@
+{
+  "embodiment": "twin_arm_v1",
+  "urdf_path": "/home/user/twinbench/artifacts/urdf/twin_arm_v1.urdf",
+  "num_fk_samples": 256,
+  "max_mass_error_kg": 0.0,
+  "max_joint_limit_error_rad": 0.0,
+  "max_fk_pos_error_m": 4.47545209131181e-16,
+  "max_fk_rot_error_rad": 6.30467784303256e-16,
+  "max_jacobian_entry_error": 1.1102230246251565e-15,
+  "inertia_triangle_inequality_ok": true,
+  "status": "PASS",
+  "isaac_sim_export_note": "URDF passes schema/mass/inertia/FK parity checks and is ready for Isaac Sim URDF->USD import on an NVIDIA GPU host (no GPU available in current CPU-only runner).",
+  "sample_mass_checks": [
+    {
+      "link": "left_link_1",
+      "spec_kg": 1.4,
+      "mjcf_kg": 1.4,
+      "urdf_kg": 1.4
+    },
+    {
+      "link": "left_link_2",
+      "spec_kg": 1.9,
+      "mjcf_kg": 1.9,
+      "urdf_kg": 1.9
+    },
+    {
+      "link": "left_link_3",
+      "spec_kg": 1.05,
+      "mjcf_kg": 1.05,
+      "urdf_kg": 1.05
+    },
+    {
+      "link": "left_link_4",
+      "spec_kg": 0.85,
+      "mjcf_kg": 0.85,
+      "urdf_kg": 0.85
+    },
+    {
+      "link": "left_link_5",
+      "spec_kg": 0.5,
+      "mjcf_kg": 0.5,
+      "urdf_kg": 0.5
+    },
+    {
+      "link": "left_link_6",
+      "spec_kg": 0.35,
+      "mjcf_kg": 0.35,
+      "urdf_kg": 0.35
+    }
+  ]
+}

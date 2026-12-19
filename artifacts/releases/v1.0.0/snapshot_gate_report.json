@@ -1,0 +1,28 @@
+{
+  "release_version": "v1.0.0",
+  "decision": "RELEASE_APPROVED",
+  "dqs_score": 100.0,
+  "checksum_verified": true,
+  "split_leakage_episodes": 0,
+  "task_coverage_ok": true,
+  "failures": [],
+  "validation_metrics": {
+    "episodes": 12,
+    "frames": 1452,
+    "nan_count": 0,
+    "inf_count": 0,
+    "schema_errors": 0,
+    "quat_norm_max_err": 0.0,
+    "ts_non_monotonic_count": 0,
+    "max_dt_jitter_s": 0.0,
+    "joint_limit_violations": 0,
+    "velocity_violations": 0,
+    "acceleration_violations": 0,
+    "static_arm_episodes": 0,
+    "near_duplicate_frame_ratio": 0.0,
+    "fk_frames_checked": 216,
+    "fk_max_pos_err_m": 4e-06,
+    "fk_max_rot_err_rad": 7e-06,
+    "action_state_lag1_corr": 0.9997
+  }
+}

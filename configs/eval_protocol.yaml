@@ -1,0 +1,28 @@
+seed: 2026
+sim_dt_s: 0.004
+control_rate_hz: 50.0
+episodes_per_cell: 12
+tasks:
+  - name: "reach_track"
+    horizon_s: 3.6
+  - name: "pick_place"
+    horizon_s: 5.0
+  - name: "bimanual_lift"
+    horizon_s: 4.8
+regimes:
+  - "nominal_sim"
+  - "domain_randomized_sim"
+  - "physical_twin"
+policies:
+  - "pi_v0_nominal_pd"
+  - "pi_v1_grav_comp"
+  - "pi_v2_sysid_comp"
+  - "pi_v3_regressed"
+domain_randomization:
+  damping_scale_range: [0.75, 1.60]
+  armature_scale_range: [0.80, 1.40]
+  frictionloss_scale_range: [0.70, 2.00]
+  motor_gain_range: [0.82, 1.08]
+  obj_mass_scale_range: [0.75, 1.45]
+  obj_friction_scale_range: [0.65, 1.35]
+  latency_steps_choices: [0, 1, 2]

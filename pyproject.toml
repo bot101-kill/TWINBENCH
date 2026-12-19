@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinbench"
+version = "0.1.0"
+description = "Closed-loop Data, System-ID, Simulation Parity & Sim-to-Real Evaluation Framework for Bimanual Manipulation"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Robotics Systems Candidate" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "jsonschema>=4.18",
+    "mujoco>=3.1",
+    "h5py>=3.9",
+    "pyarrow>=14.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+twinbench = "twinbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

@@ -1,0 +1,40 @@
+{
+  "release_version": "v1.0.0",
+  "created_utc": "2026-12-19T15:45:15.698314+00:00",
+  "registry_version": "1.0.0",
+  "canonical_rate_hz": 50.0,
+  "episodes_total": 12,
+  "frames_total": 1452,
+  "task_distribution": {
+    "bimanual_lift": 4,
+    "pick_place": 4,
+    "reach_track": 4
+  },
+  "source_distribution": {
+    "external_lerobot_30hz": 4,
+    "legacy_deg_100hz": 4,
+    "twin_arm_v1": 4
+  },
+  "checksums": {
+    "train": {
+      "filename": "train.parquet",
+      "sha256": "5b9ed99e1adbef79acdc423f0a82f9034e8a902b3aa342cf7d6ade5cfdae7d7d",
+      "bytes": 425919
+    },
+    "val": {
+      "filename": "val.parquet",
+      "sha256": "85f7b22d737212c134f1836f929cdd6c6b6b5beecde259947bab01b16ee6746d",
+      "bytes": 159765
+    },
+    "embodiment_registry": {
+      "filename": "embodiment_registry.yaml",
+      "sha256": "5c37c6860ee58311ba74b264d3ba40ea160d667219b9b03e763bdd6cf92bf839",
+      "bytes": 4596
+    },
+    "dataset_schema": {
+      "filename": "dataset_schema.json",
+      "sha256": "aa9023c7ef63720ccd5523391e83dc7bd75fa4344d45d09a169105af26edb660",
+      "bytes": 1414
+    }
+  }
+}

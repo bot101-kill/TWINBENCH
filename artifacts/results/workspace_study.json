@@ -1,0 +1,147 @@
+{
+  "samples_per_arm": 3000,
+  "voxel_size_m": 0.05,
+  "spacings_m": [
+    0.34,
+    0.44,
+    0.54,
+    0.64
+  ],
+  "tilts_deg": [
+    0.0,
+    15.0,
+    30.0
+  ],
+  "optimal_config": {
+    "shoulder_spacing_m": 0.34,
+    "mount_tilt_deg": 0.0,
+    "shared_volume_l": 40.0,
+    "workspace_iou": 0.3045,
+    "mean_manipulability": 0.04659,
+    "mean_isotropy": 0.3046,
+    "collision_rate": 0.071,
+    "design_score": 37.8504
+  },
+  "grid_results": [
+    {
+      "shoulder_spacing_m": 0.34,
+      "mount_tilt_deg": 0.0,
+      "shared_volume_l": 40.0,
+      "workspace_iou": 0.3045,
+      "mean_manipulability": 0.04659,
+      "mean_isotropy": 0.3046,
+      "collision_rate": 0.071,
+      "design_score": 37.8504
+    },
+    {
+      "shoulder_spacing_m": 0.34,
+      "mount_tilt_deg": 15.0,
+      "shared_volume_l": 40.375,
+      "workspace_iou": 0.2915,
+      "mean_manipulability": 0.04447,
+      "mean_isotropy": 0.2847,
+      "collision_rate": 0.071,
+      "design_score": 37.288
+    },
+    {
+      "shoulder_spacing_m": 0.34,
+      "mount_tilt_deg": 30.0,
+      "shared_volume_l": 35.75,
+      "workspace_iou": 0.2658,
+      "mean_manipulability": 0.03914,
+      "mean_isotropy": 0.2448,
+      "collision_rate": 0.071,
+      "design_score": 30.974
+    },
+    {
+      "shoulder_spacing_m": 0.44,
+      "mount_tilt_deg": 0.0,
+      "shared_volume_l": 36.125,
+      "workspace_iou": 0.2782,
+      "mean_manipulability": 0.04575,
+      "mean_isotropy": 0.3159,
+      "collision_rate": 0.0427,
+      "design_score": 35.47
+    },
+    {
+      "shoulder_spacing_m": 0.44,
+      "mount_tilt_deg": 15.0,
+      "shared_volume_l": 36.75,
+      "workspace_iou": 0.2653,
+      "mean_manipulability": 0.04274,
+      "mean_isotropy": 0.2838,
+      "collision_rate": 0.0427,
+      "design_score": 34.8426
+    },
+    {
+      "shoulder_spacing_m": 0.44,
+      "mount_tilt_deg": 30.0,
+      "shared_volume_l": 31.75,
+      "workspace_iou": 0.2378,
+      "mean_manipulability": 0.03832,
+      "mean_isotropy": 0.2514,
+      "collision_rate": 0.0427,
+      "design_score": 28.5244
+    },
+    {
+      "shoulder_spacing_m": 0.54,
+      "mount_tilt_deg": 0.0,
+      "shared_volume_l": 33.625,
+      "workspace_iou": 0.2734,
+      "mean_manipulability": 0.0455,
+      "mean_isotropy": 0.3105,
+      "collision_rate": 0.018,
+      "design_score": 34.2225
+    },
+    {
+      "shoulder_spacing_m": 0.54,
+      "mount_tilt_deg": 15.0,
+      "shared_volume_l": 32.375,
+      "workspace_iou": 0.2434,
+      "mean_manipulability": 0.04332,
+      "mean_isotropy": 0.2905,
+      "collision_rate": 0.018,
+      "design_score": 32.1271
+    },
+    {
+      "shoulder_spacing_m": 0.54,
+      "mount_tilt_deg": 30.0,
+      "shared_volume_l": 28.875,
+      "workspace_iou": 0.2232,
+      "mean_manipulability": 0.03868,
+      "mean_isotropy": 0.2531,
+      "collision_rate": 0.018,
+      "design_score": 27.09
+    },
+    {
+      "shoulder_spacing_m": 0.64,
+      "mount_tilt_deg": 0.0,
+      "shared_volume_l": 27.875,
+      "workspace_iou": 0.24,
+      "mean_manipulability": 0.04666,
+      "mean_isotropy": 0.296,
+      "collision_rate": 0.0073,
+      "design_score": 29.2188
+    },
+    {
+      "shoulder_spacing_m": 0.64,
+      "mount_tilt_deg": 15.0,
+      "shared_volume_l": 28.375,
+      "workspace_iou": 0.2279,
+      "mean_manipulability": 0.04375,
+      "mean_isotropy": 0.2801,
+      "collision_rate": 0.0073,
+      "design_score": 28.7646
+    },
+    {
+      "shoulder_spacing_m": 0.64,
+      "mount_tilt_deg": 30.0,
+      "shared_volume_l": 25.625,
+      "workspace_iou": 0.2092,
+      "mean_manipulability": 0.03993,
+      "mean_isotropy": 0.2491,
+      "collision_rate": 0.0073,
+      "design_score": 24.8164
+    }
+  ]
+}

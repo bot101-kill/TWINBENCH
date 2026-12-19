@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "embodiment": "twin_arm_v1",
+      "path": "/home/user/twinbench/artifacts/raw_sources/twin_arm_v1_raw.parquet",
+      "format": "parquet",
+      "episodes": 4
+    },
+    {
+      "embodiment": "legacy_deg_100hz",
+      "path": "/home/user/twinbench/artifacts/raw_sources/legacy_deg_100hz_raw.h5",
+      "format": "hdf5",
+      "episodes": 4
+    },
+    {
+      "embodiment": "external_lerobot_30hz",
+      "path": "/home/user/twinbench/artifacts/raw_sources/external_lerobot_30hz_raw.parquet",
+      "format": "parquet",
+      "episodes": 4
+    }
+  ],
+  "total_episodes": 12
+}

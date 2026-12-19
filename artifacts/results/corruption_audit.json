@@ -1,0 +1,32 @@
+[
+  {
+    "corruption": "unit_mismatch_deg_in_rad_col",
+    "rejected": true,
+    "dqs": 20.0,
+    "first_failure": "Joint limit violations: 1452"
+  },
+  {
+    "corruption": "quat_xyzw_swap",
+    "rejected": true,
+    "dqs": 80.0,
+    "first_failure": "FK round-trip orientation mismatch: 3.13427 rad > 0.04 rad"
+  },
+  {
+    "corruption": "non_monotonic_timestamps",
+    "rejected": true,
+    "dqs": 79.5,
+    "first_failure": "Non-monotonic timestamps: 1 step violations"
+  },
+  {
+    "corruption": "fk_frame_drift_4cm",
+    "rejected": true,
+    "dqs": 81.0,
+    "first_failure": "FK round-trip position mismatch: 0.04000 m > 0.008 m"
+  },
+  {
+    "corruption": "sensor_nan_dropout",
+    "rejected": true,
+    "dqs": 95.0,
+    "first_failure": "Non-finite values detected: NaN=1, Inf=0"
+  }
+]

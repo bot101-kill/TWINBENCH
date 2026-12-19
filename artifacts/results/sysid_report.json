@@ -1,0 +1,223 @@
+{
+  "note": "Sim-as-Real digital-twin system identification benchmark (hidden perturbed MuJoCo plant acts as physical-arm proxy until real hardware logs are attached).",
+  "true_latency_steps": 2,
+  "estimated_latency_steps": 2,
+  "true_payload_delta_kg": 0.28,
+  "estimated_payload_delta_kg": -0.0036,
+  "ci95_payload_delta_kg": 0.0126,
+  "stage1_regressor": {
+    "mean_condition_number": 3.86,
+    "condition_numbers": [
+      4.28,
+      3.24,
+      3.71,
+      3.85,
+      3.6,
+      4.48
+    ],
+    "torque_r2_per_joint": [
+      0.9978,
+      0.9976,
+      0.9897,
+      0.9974,
+      0.9932,
+      0.9942
+    ]
+  },
+  "validation_metrics": {
+    "nominal_sim": {
+      "rmse_rad": 0.04695,
+      "rmse_per_joint_rad": [
+        0.03888,
+        0.08619,
+        0.05103,
+        0.02437,
+        0.02487,
+        0.02163
+      ],
+      "r2_mean": 0.9686,
+      "r2_per_joint": [
+        0.97711,
+        0.89474,
+        0.964,
+        0.99319,
+        0.98663,
+        0.99591
+      ],
+      "lag1_autocorr_mean": 0.9809
+    },
+    "stage1_ols_only": {
+      "rmse_rad": 0.01046,
+      "rmse_per_joint_rad": [
+        0.01019,
+        0.02159,
+        0.0056,
+        0.0034,
+        0.00525,
+        0.00395
+      ],
+      "r2_mean": 0.99842,
+      "r2_per_joint": [
+        0.99843,
+        0.99339,
+        0.99957,
+        0.99987,
+        0.9994,
+        0.99986
+      ],
+      "lag1_autocorr_mean": 0.8573
+    },
+    "stage2_full_sysid": {
+      "rmse_rad": 0.00301,
+      "rmse_per_joint_rad": [
+        0.00194,
+        0.00545,
+        0.00311,
+        0.00193,
+        0.00225,
+        0.00155
+      ],
+      "r2_mean": 0.99987,
+      "r2_per_joint": [
+        0.99994,
+        0.99958,
+        0.99987,
+        0.99996,
+        0.99989,
+        0.99998
+      ],
+      "lag1_autocorr_mean": 0.5187
+    },
+    "val_rmse_reduction_pct": 93.59
+  },
+  "nls_status": {
+    "success": true,
+    "nfev": 16,
+    "cost": 0.010373,
+    "message": "`ftol` termination condition is satisfied."
+  },
+  "identified_params": {
+    "damping_scale": [
+      1.24356,
+      1.37363,
+      1.1749,
+      1.12136,
+      1.22577,
+      1.12647
+    ],
+    "armature_scale": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frictionloss_scale": [
+      1.48571,
+      1.79305,
+      1.30768,
+      1.16475,
+      1.43735,
+      1.49568
+    ],
+    "motor_gain_scale": [
+      0.75415,
+      0.76933,
+      0.77826,
+      0.72906,
+      0.72807,
+      0.79154
+    ],
+    "zero_offset_rad": [
+      0.02405,
+      -0.01777,
+      0.02201,
+      -0.01123,
+      0.0205,
+      -0.01119
+    ],
+    "payload_mass_delta_kg": -0.00355,
+    "latency_steps": 2
+  },
+  "parameter_recovery_table": [
+    {
+      "joint": "shoulder_yaw",
+      "true_damping_scale": 1.45,
+      "est_damping_scale": 1.244,
+      "ci95_damping_scale": 0.012,
+      "true_friction_scale": 1.8,
+      "est_friction_scale": 1.486,
+      "true_motor_gain": 0.88,
+      "est_motor_gain": 0.754,
+      "true_zero_offset_rad": 0.025,
+      "est_zero_offset_rad": 0.024,
+      "ci95_zero_offset_rad": 0.0005
+    },
+    {
+      "joint": "shoulder_pitch",
+      "true_damping_scale": 1.55,
+      "est_damping_scale": 1.374,
+      "ci95_damping_scale": 0.013,
+      "true_friction_scale": 1.75,
+      "est_friction_scale": 1.793,
+      "true_motor_gain": 0.86,
+      "est_motor_gain": 0.769,
+      "true_zero_offset_rad": -0.018,
+      "est_zero_offset_rad": -0.0178,
+      "ci95_zero_offset_rad": 0.0007
+    },
+    {
+      "joint": "elbow_pitch",
+      "true_damping_scale": 1.35,
+      "est_damping_scale": 1.175,
+      "ci95_damping_scale": 0.026,
+      "true_friction_scale": 1.9,
+      "est_friction_scale": 1.308,
+      "true_motor_gain": 0.9,
+      "est_motor_gain": 0.778,
+      "true_zero_offset_rad": 0.022,
+      "est_zero_offset_rad": 0.022,
+      "ci95_zero_offset_rad": 0.0015
+    },
+    {
+      "joint": "forearm_roll",
+      "true_damping_scale": 1.4,
+      "est_damping_scale": 1.121,
+      "ci95_damping_scale": 0.015,
+      "true_friction_scale": 1.6,
+      "est_friction_scale": 1.165,
+      "true_motor_gain": 0.92,
+      "est_motor_gain": 0.729,
+      "true_zero_offset_rad": -0.015,
+      "est_zero_offset_rad": -0.0112,
+      "ci95_zero_offset_rad": 0.0021
+    },
+    {
+      "joint": "wrist_pitch",
+      "true_damping_scale": 1.5,
+      "est_damping_scale": 1.226,
+      "ci95_damping_scale": 0.02,
+      "true_friction_scale": 1.7,
+      "est_friction_scale": 1.437,
+      "true_motor_gain": 0.89,
+      "est_motor_gain": 0.728,
+      "true_zero_offset_rad": 0.02,
+      "est_zero_offset_rad": 0.0205,
+      "ci95_zero_offset_rad": 0.0018
+    },
+    {
+      "joint": "wrist_roll",
+      "true_damping_scale": 1.3,
+      "est_damping_scale": 1.126,
+      "ci95_damping_scale": 0.016,
+      "true_friction_scale": 1.65,
+      "est_friction_scale": 1.496,
+      "true_motor_gain": 0.91,
+      "est_motor_gain": 0.792,
+      "true_zero_offset_rad": -0.012,
+      "est_zero_offset_rad": -0.0112,
+      "ci95_zero_offset_rad": 0.0029
+    }
+  ]
+}

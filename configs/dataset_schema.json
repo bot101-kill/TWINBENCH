@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TwinBenchCanonicalEpisodeFrame",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "frame_idx",
+    "timestamp_s",
+    "task",
+    "source_embodiment",
+    "left_qpos_0", "left_qpos_1", "left_qpos_2", "left_qpos_3", "left_qpos_4", "left_qpos_5",
+    "right_qpos_0", "right_qpos_1", "right_qpos_2", "right_qpos_3", "right_qpos_4", "right_qpos_5",
+    "left_gripper_pos", "right_gripper_pos",
+    "left_action_0", "left_action_1", "left_action_2", "left_action_3", "left_action_4", "left_action_5",
+    "right_action_0", "right_action_1", "right_action_2", "right_action_3", "right_action_4", "right_action_5",
+    "left_eef_x", "left_eef_y", "left_eef_z",
+    "left_eef_qw", "left_eef_qx", "left_eef_qy", "left_eef_qz",
+    "right_eef_x", "right_eef_y", "right_eef_z",
+    "right_eef_qw", "right_eef_qx", "right_eef_qy", "right_eef_qz",
+    "reward", "done", "success"
+  ],
+  "properties": {
+    "episode_id": { "type": "string", "minLength": 1 },
+    "frame_idx": { "type": "integer", "minimum": 0 },
+    "timestamp_s": { "type": "number", "minimum": 0.0 },
+    "task": { "type": "string", "enum": ["reach_track", "pick_place", "bimanual_lift"] },
+    "source_embodiment": { "type": "string" },
+    "reward": { "type": "number" },
+    "done": { "type": "boolean" },
+    "success": { "type": "boolean" }
+  }
+}

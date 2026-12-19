@@ -1,0 +1,54 @@
+{
+  "canonical_rate_hz": 50.0,
+  "registry_version": "1.0.0",
+  "total_episodes": 12,
+  "total_frames": 1452,
+  "train_episodes": 9,
+  "val_episodes": 3,
+  "source_breakdown": {
+    "twin_arm_v1": {
+      "episodes": 4,
+      "raw_rate_hz": 50.0,
+      "target_rate_hz": 50.0,
+      "nan_repaired": 0,
+      "timestamps_deduped": 0,
+      "transforms_applied": [
+        "quat_continuity_norm"
+      ]
+    },
+    "legacy_deg_100hz": {
+      "episodes": 4,
+      "raw_rate_hz": 100.0,
+      "target_rate_hz": 50.0,
+      "nan_repaired": 2,
+      "timestamps_deduped": 0,
+      "transforms_applied": [
+        "deg_to_rad",
+        "mm_to_m",
+        "ms_to_s",
+        "se3_frame_to_world",
+        "xyzw_to_wxyz",
+        "joint_name_remap",
+        "nan_interp",
+        "resample_100_to_50hz_slerp"
+      ]
+    },
+    "external_lerobot_30hz": {
+      "episodes": 4,
+      "raw_rate_hz": 30.0,
+      "target_rate_hz": 50.0,
+      "nan_repaired": 0,
+      "timestamps_deduped": 0,
+      "transforms_applied": [
+        "joint_order_canonicalize",
+        "xyzw_to_wxyz",
+        "resample_30_to_50hz_slerp"
+      ]
+    }
+  },
+  "outputs": {
+    "train": "/home/user/twinbench/artifacts/harmonized/train.parquet",
+    "val": "/home/user/twinbench/artifacts/harmonized/val.parquet",
+    "all": "/home/user/twinbench/artifacts/harmonized/harmonized_all.parquet"
+  }
+}

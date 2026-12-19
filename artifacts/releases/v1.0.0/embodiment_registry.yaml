@@ -1,0 +1,183 @@
+registry_version: "1.0.0"
+canonical_units:
+  length: "m"
+  angle: "rad"
+  time: "s"
+  mass: "kg"
+  force: "N"
+  torque: "N*m"
+canonical_frame:
+  name: "world"
+  handedness: "right"
+  up_axis: "Z"
+  quaternion_order: "wxyz"
+canonical_sample_rate_hz: 50.0
+
+arm_model:
+  name: "tb6_arm"
+  description: "Parametric 6-DOF anthropomorphic arm with spherical wrist and parallel-jaw gripper"
+  base_pedestal_height: 0.10
+  joints:
+    - name: "shoulder_yaw"
+      axis: [0.0, 0.0, 1.0]
+      offset: [0.0, 0.0, 0.10]
+      link_length: 0.06
+      link_mass: 1.40
+      link_radius: 0.042
+      range: [-3.14159, 3.14159]
+      vel_limit: 3.0
+      acc_limit: 12.0
+      torque_limit: 65.0
+      damping: 1.2
+      armature: 0.08
+      frictionloss: 0.15
+      kp: 220.0
+      kd: 18.0
+    - name: "shoulder_pitch"
+      axis: [0.0, 1.0, 0.0]
+      offset: [0.0, 0.0, 0.06]
+      link_length: 0.28
+      link_mass: 1.90
+      link_radius: 0.038
+      range: [-1.85, 1.85]
+      vel_limit: 2.8
+      acc_limit: 10.0
+      torque_limit: 85.0
+      damping: 1.6
+      armature: 0.12
+      frictionloss: 0.20
+      kp: 300.0
+      kd: 26.0
+    - name: "elbow_pitch"
+      axis: [0.0, 1.0, 0.0]
+      offset: [0.0, 0.0, 0.28]
+      link_length: 0.08
+      link_mass: 1.05
+      link_radius: 0.033
+      range: [-2.40, 2.40]
+      vel_limit: 3.2
+      acc_limit: 12.0
+      torque_limit: 55.0
+      damping: 1.0
+      armature: 0.07
+      frictionloss: 0.12
+      kp: 220.0
+      kd: 18.0
+    - name: "forearm_roll"
+      axis: [0.0, 0.0, 1.0]
+      offset: [0.0, 0.0, 0.08]
+      link_length: 0.16
+      link_mass: 0.85
+      link_radius: 0.028
+      range: [-3.14159, 3.14159]
+      vel_limit: 4.0
+      acc_limit: 16.0
+      torque_limit: 35.0
+      damping: 0.6
+      armature: 0.04
+      frictionloss: 0.08
+      kp: 120.0
+      kd: 10.0
+    - name: "wrist_pitch"
+      axis: [0.0, 1.0, 0.0]
+      offset: [0.0, 0.0, 0.16]
+      link_length: 0.06
+      link_mass: 0.50
+      link_radius: 0.025
+      range: [-2.20, 2.20]
+      vel_limit: 4.0
+      acc_limit: 18.0
+      torque_limit: 28.0
+      damping: 0.45
+      armature: 0.03
+      frictionloss: 0.06
+      kp: 95.0
+      kd: 8.0
+    - name: "wrist_roll"
+      axis: [0.0, 0.0, 1.0]
+      offset: [0.0, 0.0, 0.06]
+      link_length: 0.05
+      link_mass: 0.35
+      link_radius: 0.022
+      range: [-3.14159, 3.14159]
+      vel_limit: 5.0
+      acc_limit: 22.0
+      torque_limit: 18.0
+      damping: 0.25
+      armature: 0.015
+      frictionloss: 0.04
+      kp: 60.0
+      kd: 5.0
+  gripper:
+    palm_offset: [0.0, 0.0, 0.05]
+    tcp_offset: [0.0, 0.0, 0.105]
+    jaw_max_open: 0.044
+    jaw_mass: 0.09
+    kp: 900.0
+    kd: 35.0
+    max_force: 45.0
+    friction: [1.8, 0.03, 0.005]
+
+embodiments:
+  twin_arm_v1:
+    description: "Canonical TwinBench bimanual tabletop rig (SI, Z-up, wxyz, 50 Hz)"
+    arms:
+      left:
+        base_pos: [-0.34, 0.24, 0.0]
+        base_rpy: [0.0, 0.0, 0.0]
+      right:
+        base_pos: [-0.34, -0.24, 0.0]
+        base_rpy: [0.0, 0.0, 0.0]
+    source_format: "parquet"
+    sample_rate_hz: 50.0
+    units: { length: "m", angle: "rad", time: "s" }
+    quaternion_order: "wxyz"
+    frame_to_world_rpy: [0.0, 0.0, 0.0]
+    frame_to_world_pos: [0.0, 0.0, 0.0]
+    joint_map: null
+
+  legacy_deg_100hz:
+    description: "External legacy logger: degrees, millimeters, ms timestamps, rotated Y-up/Z-rotated frame, 100 Hz"
+    arms:
+      left:
+        base_pos: [-0.34, 0.24, 0.0]
+        base_rpy: [0.0, 0.0, 0.0]
+      right:
+        base_pos: [-0.34, -0.24, 0.0]
+        base_rpy: [0.0, 0.0, 0.0]
+    source_format: "hdf5"
+    sample_rate_hz: 100.0
+    units: { length: "mm", angle: "deg", time: "ms" }
+    quaternion_order: "xyzw"
+    frame_to_world_rpy: [0.0, 0.0, 1.57079632679]
+    frame_to_world_pos: [0.05, -0.02, 0.0]
+    joint_map:
+      - "s_yaw"
+      - "s_pitch"
+      - "e_pitch"
+      - "f_roll"
+      - "w_pitch"
+      - "w_roll"
+
+  external_lerobot_30hz:
+    description: "External LeRobot-style Parquet dataset: SI units, xyzw quats, swapped wrist order, 30 Hz"
+    arms:
+      left:
+        base_pos: [-0.34, 0.24, 0.0]
+        base_rpy: [0.0, 0.0, 0.0]
+      right:
+        base_pos: [-0.34, -0.24, 0.0]
+        base_rpy: [0.0, 0.0, 0.0]
+    source_format: "parquet"
+    sample_rate_hz: 30.0
+    units: { length: "m", angle: "rad", time: "s" }
+    quaternion_order: "xyzw"
+    frame_to_world_rpy: [0.0, 0.0, 0.0]
+    frame_to_world_pos: [0.0, 0.0, 0.0]
+    joint_map:
+      - "shoulder_yaw"
+      - "shoulder_pitch"
+      - "elbow_pitch"
+      - "wrist_pitch"
+      - "forearm_roll"
+      - "wrist_roll"
